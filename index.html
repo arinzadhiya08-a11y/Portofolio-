@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Arinza Dhiya Aqilah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    
+    .animate-slide-in-left {
+      animation: slideInLeft 0.8s ease-out forwards;
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-700 { animation-delay: 0.7s; }
+    .delay-800 { animation-delay: 0.8s; }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-8px);
+    }
+    
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+    
+    .progress-bar {
+      transition: width 1s ease-out;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-3px) scale(1.1);
+    }
+    
+    .header-fixed {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background: linear-gradient(135deg, #a8e6cf 0%, #7cc6a0 100%);"><!-- Header / Navigation -->
+   <header id="header" class="header-fixed w-full transition-all duration-300" style="background: rgba(124, 198, 160, 0.95);">
+    <nav class="max-w-7xl mx-auto px-6 py-4">
+     <div class="flex justify-between items-center"><!-- Logo/Name -->
+      <div id="nav-brand" class="text-2xl font-display font-bold" style="color: #ffffff;">
+       Arinza
+      </div><!-- Navigation Menu -->
+      <div class="flex gap-8"><a href="#home" class="nav-link font-medium transition-colors" style="color: #ffffff;" data-section="home"> <span id="nav-home-text">Home</span> </a> <a href="#about" class="nav-link font-medium transition-colors" style="color: #ffffff;" data-section="about"> <span id="nav-about-text">Tentang</span> </a> <a href="#skills" class="nav-link font-medium transition-colors" style="color: #ffffff;" data-section="skills"> <span id="nav-skills-text">Keahlian</span> </a> <a href="#hobbies" class="nav-link font-medium transition-colors" style="color: #ffffff;" data-section="hobbies"> <span id="nav-hobbies-text">Hobi</span> </a> <a href="#experience" class="nav-link font-medium transition-colors" style="color: #ffffff;" data-section="experience"> <span id="nav-experience-text">Pengalaman</span> </a> <a href="#contact" class="nav-link font-medium transition-colors" style="color: #ffffff;" data-section="contact"> <span id="nav-contact-text">Kontak</span> </a>
+      </div>
+     </div>
+    </nav>
+   </header><!-- Hero / Home Section -->
+   <section id="home" class="min-h-screen flex items-center justify-center px-6 py-20" style="background: linear-gradient(135deg, #a8e6cf 0%, #7cc6a0 100%);">
+    <div class="max-w-6xl mx-auto text-center"><!-- Avatar -->
+     <div class="mb-8 opacity-0 animate-fade-in-up">
+      <div class="inline-block relative"><img src="https://img.sanishtech.com/u/52f5a1b3b7b3e8fc392879ed45747fad.jpg" alt="Arinza Dhiya Aqilah" loading="lazy" class="w-48 h-48 rounded-full object-cover shadow-2xl border-4 animate-float" style="border-color: rgba(255, 255, 255, 0.8);" onerror="console.error('Image failed to load:', this.src); this.style.background='#d4f1e8'; this.alt='Image unavailable';">
+       <div class="absolute -bottom-2 -right-2 w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-xl" style="background: #66bb6a;">
+        🎸
+       </div>
+      </div>
+     </div><!-- Name & Role -->
+     <h1 id="hero-name" class="font-display text-5xl md:text-7xl font-bold mb-4 opacity-0 animate-fade-in-up delay-100" style="color: #ffffff;">Arinza Dhiya Aqilah</h1>
+     <p id="hero-role" class="text-2xl md:text-3xl font-semibold mb-6 opacity-0 animate-fade-in-up delay-200" style="color: #2d6a4f;">Music Enthusiast • Creative Soul</p>
+     <p id="hero-tagline" class="text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-0 animate-fade-in-up delay-300" style="color: rgba(255, 255, 255, 0.9);">Seseorang yang mencintai seni, musik, dan buku. Selalu siap untuk belajar hal baru dan mengekspresikan kreativitas melalui berbagai medium.</p><!-- CTA Buttons -->
+     <div class="flex gap-4 justify-center opacity-0 animate-fade-in-up delay-400"><a href="#hobbies" id="cta-hobbies" class="px-8 py-3 rounded-full font-semibold shadow-lg transition-all hover:shadow-xl hover:scale-105" style="background: #ffffff; color: #52b788;"> Lihat Hobi Saya </a> <a href="#contact" id="cta-contact" class="px-8 py-3 rounded-full font-semibold shadow-lg transition-all hover:shadow-xl hover:scale-105" style="background: rgba(255, 255, 255, 0.2); color: #ffffff; border: 2px solid #ffffff;"> Hubungi Saya </a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-6" style="background: #ffffff;">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="about-title" class="font-display text-4xl md:text-5xl font-bold text-center mb-16" style="color: #667eea;">💫 Tentang Saya</h2>
+     <div class="grid md:grid-cols-2 gap-12 items-center"><!-- Images Side -->
+      <div class="flex justify-center">
+       <div class="relative"><img src="https://img.sanishtech.com/u/f91f736a5b09dac45669318cb1d40d47.jpg" alt="Arinza Dhiya Aqilah" loading="lazy" class="w-96 h-96 rounded-3xl shadow-2xl" style="border: 4px solid #a8e6cf; object-fit: cover; object-position: center 30%;" onerror="console.error('Image failed to load:', this.src); this.style.background='#a8e6cf'; this.alt='Image unavailable';">
+        <div class="absolute -bottom-4 -right-4 w-24 h-24 rounded-2xl flex items-center justify-center text-5xl shadow-xl" style="background: #d4f1e8;">
+         ✨
+        </div>
+       </div>
+      </div><!-- Text Side -->
+      <div>
+       <p id="about-description" class="text-lg mb-6 leading-relaxed" style="color: #4a5568;">Hai! Perkenalkan, nama saya Arinza Dhiya Aqilah. Saya adalah seseorang yang memiliki ketertarikan mendalam pada seni dan kreativitas. Musik dan buku bukan hanya hobi bagi saya, tetapi juga sumber inspirasi yang tak pernah habis.</p>
+       <p class="text-lg mb-6 leading-relaxed" style="color: #4a5568;">Saya percaya bahwa setiap melodi, setiap halaman buku, dan setiap karya seni memiliki cerita unik yang layak untuk didengar dan dihargai. Melalui perjalanan saya, saya terus belajar, berkembang, dan menemukan cara-cara baru untuk mengekspresikan diri.</p><!-- Education -->
+       <div class="mt-8 p-6 rounded-2xl" style="background: linear-gradient(135deg, rgba(168, 230, 207, 0.3) 0%, rgba(124, 198, 160, 0.3) 100%);">
+        <h3 class="text-xl font-bold mb-3" style="color: #52b788;">📚 Pendidikan</h3>
+        <p id="education-text" style="color: #4a5568;">Pelajar yang selalu haus akan pengetahuan dan pengalaman baru</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-20 px-6" style="background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="skills-title" class="font-display text-4xl md:text-5xl font-bold text-center mb-16" style="color: #667eea;">🎯 Keahlian Saya</h2>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Hard Skills -->
+      <div class="rounded-3xl p-8 shadow-xl" style="background: #ffffff;">
+       <h3 class="text-2xl font-bold mb-6 flex items-center gap-3" style="color: #52b788;"><span class="text-3xl">💪</span> Hard Skills</h3>
+       <div class="space-y-6">
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-semibold" style="color: #4a5568;">HTML</span> <span style="color: #52b788;">85%</span>
+         </div>
+         <div class="w-full h-3 rounded-full" style="background: #e5e7eb;">
+          <div class="progress-bar h-full rounded-full transition-all" style="width: 85%; background: linear-gradient(90deg, #a8e6cf 0%, #7cc6a0 100%);"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-semibold" style="color: #4a5568;">Canva</span> <span style="color: #52b788;">90%</span>
+         </div>
+         <div class="w-full h-3 rounded-full" style="background: #e5e7eb;">
+          <div class="progress-bar h-full rounded-full transition-all" style="width: 90%; background: linear-gradient(90deg, #a8e6cf 0%, #7cc6a0 100%);"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-semibold" style="color: #4a5568;">Microsoft Word</span> <span style="color: #52b788;">88%</span>
+         </div>
+         <div class="w-full h-3 rounded-full" style="background: #e5e7eb;">
+          <div class="progress-bar h-full rounded-full transition-all" style="width: 88%; background: linear-gradient(90deg, #a8e6cf 0%, #7cc6a0 100%);"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-semibold" style="color: #4a5568;">Microsoft Excel</span> <span style="color: #52b788;">80%</span>
+         </div>
+         <div class="w-full h-3 rounded-full" style="background: #e5e7eb;">
+          <div class="progress-bar h-full rounded-full transition-all" style="width: 80%; background: linear-gradient(90deg, #a8e6cf 0%, #7cc6a0 100%);"></div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Soft Skills -->
+      <div class="rounded-3xl p-8 shadow-xl" style="background: #ffffff;">
+       <h3 class="text-2xl font-bold mb-6 flex items-center gap-3" style="color: #52b788;"><span class="text-3xl">✨</span> Soft Skills</h3>
+       <div class="grid grid-cols-2 gap-4">
+        <div class="skill-card p-4 rounded-xl text-center transition-all cursor-pointer" style="background: linear-gradient(135deg, rgba(168, 230, 207, 0.3) 0%, rgba(124, 198, 160, 0.3) 100%);">
+         <div class="text-4xl mb-2">
+          🎭
+         </div>
+         <p class="font-semibold" style="color: #4a5568;">Kreativitas</p>
+        </div>
+        <div class="skill-card p-4 rounded-xl text-center transition-all cursor-pointer" style="background: linear-gradient(135deg, rgba(168, 230, 207, 0.3) 0%, rgba(124, 198, 160, 0.3) 100%);">
+         <div class="text-4xl mb-2">
+          ������
+         </div>
+         <p class="font-semibold" style="color: #4a5568;">Komunikasi</p>
+        </div>
+        <div class="skill-card p-4 rounded-xl text-center transition-all cursor-pointer" style="background: linear-gradient(135deg, rgba(168, 230, 207, 0.3) 0%, rgba(124, 198, 160, 0.3) 100%);">
+         <div class="text-4xl mb-2">
+          🤝
+         </div>
+         <p class="font-semibold" style="color: #4a5568;">Kerjasama Tim</p>
+        </div>
+        <div class="skill-card p-4 rounded-xl text-center transition-all cursor-pointer" style="background: linear-gradient(135deg, rgba(168, 230, 207, 0.3) 0%, rgba(124, 198, 160, 0.3) 100%);">
+         <div class="text-4xl mb-2">
+          ⏰
+         </div>
+         <p class="font-semibold" style="color: #4a5568;">Manajemen Waktu</p>
+        </div>
+        <div class="skill-card p-4 rounded-xl text-center transition-all cursor-pointer" style="background: linear-gradient(135deg, rgba(168, 230, 207, 0.3) 0%, rgba(124, 198, 160, 0.3) 100%);">
+         <div class="text-4xl mb-2">
+          🌟
+         </div>
+         <p class="font-semibold" style="color: #4a5568;">Adaptif</p>
+        </div>
+        <div class="skill-card p-4 rounded-xl text-center transition-all cursor-pointer" style="background: linear-gradient(135deg, rgba(168, 230, 207, 0.3) 0%, rgba(124, 198, 160, 0.3) 100%);">
+         <div class="text-4xl mb-2">
+          🎯
+         </div>
+         <p class="font-semibold" style="color: #4a5568;">Problem Solving</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Hobbies Section -->
+   <section id="hobbies" class="py-20 px-6" style="background: #ffffff;">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="hobbies-title" class="font-display text-4xl md:text-5xl font-bold text-center mb-16" style="color: #52b788;">��� Hobi Saya</h2>
+     <div class="grid md:grid-cols-3 gap-8"><!-- Hobby 1: Guitar -->
+      <div class="project-card rounded-2xl overflow-hidden shadow-xl transition-all cursor-pointer" style="background: #ffffff;">
+       <div class="relative h-56 overflow-hidden"><img src="https://img.sanishtech.com/u/1f8bdd5e9f65122493a5eac65ac35784.jpg" alt="Bermain Gitar" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #a8e6cf 0%, #7cc6a0 100%)'; this.alt='Image unavailable';">
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2" style="color: #52b788;">Bermain Gitar</h3>
+        <p style="color: #718096;">Mengekspresikan perasaan melalui petikan senar dan menciptakan melodi yang indah</p>
+       </div>
+      </div><!-- Hobby 2: Reading -->
+      <div class="project-card rounded-2xl overflow-hidden shadow-xl transition-all cursor-pointer" style="background: #ffffff;">
+       <div class="relative h-56 overflow-hidden"><img src="https://img.sanishtech.com/u/2fcd049c07478d317004e14a4138a5eb.jpg" alt="Membaca Novel" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #7cc6a0 0%, #52b788 100%)'; this.alt='Image unavailable';">
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2" style="color: #52b788;">Membaca Novel</h3>
+        <p style="color: #718096;">Menyelami berbagai cerita dan dunia imajinasi melalui halaman-halaman buku yang menginspirasi</p>
+       </div>
+      </div><!-- Hobby 3: Music -->
+      <div class="project-card rounded-2xl overflow-hidden shadow-xl transition-all cursor-pointer" style="background: #ffffff;">
+       <div class="relative h-56 overflow-hidden"><img src="https://img.sanishtech.com/u/aad06364c14740a6c7978cf31b9c5335.jpg" alt="Mendengarkan Musik" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #a8e6cf 0%, #7cc6a0 100%)'; this.alt='Image unavailable';">
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2" style="color: #52b788;">Mendengarkan Musik</h3>
+        <p style="color: #718096;">Menemukan kedamaian dan inspirasi dari berbagai genre musik yang menemani setiap momen</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Experience Section -->
+   <section id="experience" class="py-20 px-6" style="background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="experience-title" class="font-display text-4xl md:text-5xl font-bold text-center mb-16" style="color: #667eea;">🏆 Pengalaman Organisasi</h2>
+     <div class="space-y-6"><!-- Experience 1 -->
+      <div class="rounded-2xl p-8 shadow-lg" style="background: #ffffff;">
+       <div class="grid md:grid-cols-2 gap-8 items-center"><!-- Text Side -->
+        <div>
+         <div class="flex items-start gap-4 mb-4">
+          <div class="text-5xl flex-shrink-0">
+           🎨
+          </div>
+          <div>
+           <h3 class="text-2xl font-bold mb-2" style="color: #52b788;">Volunteer PKS Odyssey</h3>
+           <p class="font-semibold mb-2" style="color: #2d6a4f;">Pekan Kreativitas Siswa</p>
+          </div>
+         </div>
+         <p style="color: #718096;">Berpartisipasi aktif sebagai volunteer dalam acara Pekan Kreativitas Siswa (PKS) Odyssey, membantu mengorganisir kegiatan dan mendukung kelancaran acara yang menampilkan kreativitas siswa</p>
+        </div><!-- Image Side -->
+        <div class="flex justify-center"><img src="https://img.sanishtech.com/u/055cc0f8e134e70400e7ca115a92ace1.jpg" alt="PKS Odyssey Event" loading="lazy" class="w-full h-64 object-cover rounded-xl shadow-lg" style="border: 3px solid #a8e6cf;" onerror="console.error('Image failed to load:', this.src); this.style.background='#a8e6cf'; this.alt='Image unavailable';">
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-6" style="background: linear-gradient(135deg, #a8e6cf 0%, #7cc6a0 100%);">
+    <div class="max-w-4xl mx-auto">
+     <h2 id="contact-title" class="font-display text-4xl md:text-5xl font-bold text-center mb-4" style="color: #ffffff;">�� Hubungi Saya</h2>
+     <p id="contact-subtitle" class="text-center text-xl mb-16" style="color: rgba(255, 255, 255, 0.9);">Mari terhubung dan berkolaborasi!</p>
+     <div class="grid md:grid-cols-3 gap-8 mb-12"><!-- Email -->
+      <div class="text-center p-8 rounded-2xl transition-all hover:scale-105" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+       <div class="text-5xl mb-4">
+        📧
+       </div>
+       <h3 class="text-xl font-bold mb-2" style="color: #ffffff;">Email</h3>
+       <p id="contact-email" class="break-all" style="color: rgba(255, 255, 255, 0.9);">arinza@email.com</p>
+      </div><!-- WhatsApp -->
+      <div class="text-center p-8 rounded-2xl transition-all hover:scale-105" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+       <div class="text-5xl mb-4">
+        💬
+       </div>
+       <h3 class="text-xl font-bold mb-2" style="color: #ffffff;">WhatsApp</h3>
+       <p id="contact-phone" style="color: rgba(255, 255, 255, 0.9);">+62 812-3456-7890</p>
+      </div><!-- Location -->
+      <div class="text-center p-8 rounded-2xl transition-all hover:scale-105" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+       <div class="text-5xl mb-4">
+        ���
+       </div>
+       <h3 class="text-xl font-bold mb-2" style="color: #ffffff;">Lokasi</h3>
+       <p id="contact-location" style="color: rgba(255, 255, 255, 0.9);">Indonesia</p>
+      </div>
+     </div><!-- Social Media -->
+     <div class="text-center">
+      <h3 class="text-2xl font-bold mb-6" style="color: #ffffff;">🌐 Media Sosial</h3>
+      <div class="flex justify-center gap-6"><a href="#" class="social-icon w-14 h-14 rounded-full flex items-center justify-center text-2xl transition-all shadow-lg" style="background: rgba(255, 255, 255, 0.2);"> 📷 </a> <a href="#" class="social-icon w-14 h-14 rounded-full flex items-center justify-center text-2xl transition-all shadow-lg" style="background: rgba(255, 255, 255, 0.2);"> 💼 </a> <a href="#" class="social-icon w-14 h-14 rounded-full flex items-center justify-center text-2xl transition-all shadow-lg" style="background: rgba(255, 255, 255, 0.2);"> �� </a> <a href="#" class="social-icon w-14 h-14 rounded-full flex items-center justify-center text-2xl transition-all shadow-lg" style="background: rgba(255, 255, 255, 0.2);"> 🎵 </a>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-8 px-6 text-center" style="background: rgba(0, 0, 0, 0.2);">
+    <p id="footer-text" class="text-lg" style="color: rgba(255, 255, 255, 0.9);">© 2025 Arinza Dhiya Aqilah. Made with ❤️ and 🎵</p>
+    <p class="mt-2" style="color: rgba(255, 255, 255, 0.7);">All rights reserved</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_name: "Arinza",
+      nav_home: "Home",
+      nav_about: "Tentang",
+      nav_skills: "Keahlian",
+      nav_hobbies: "Hobi",
+      nav_experience: "Pengalaman",
+      nav_contact: "Kontak",
+      full_name: "Arinza Dhiya Aqilah",
+      role: "Music Enthusiast • Creative Soul",
+      tagline: "Seseorang yang mencintai seni, musik, dan buku. Selalu siap untuk belajar hal baru dan mengekspresikan kreativitas melalui berbagai medium.",
+      cta_hobbies: "Lihat Hobi Saya",
+      cta_contact: "Hubungi Saya",
+      about_title: "💫 Tentang Saya",
+      about_text: "Hai! Perkenalkan, nama saya Arinza Dhiya Aqilah. Saya adalah seseorang yang memiliki ketertarikan mendalam pada seni dan kreativitas. Musik dan buku bukan hanya hobi bagi saya, tetapi juga sumber inspirasi yang tak pernah habis.",
+      education: "Pelajar yang selalu haus akan pengetahuan dan pengalaman baru",
+      skills_title: "🎯 Keahlian Saya",
+      hobbies_title: "🎯 Hobi Saya",
+      experience_title: "🏆 Pengalaman Organisasi",
+      contact_title: "📬 Hubungi Saya",
+      contact_subtitle: "Mari terhubung dan berkolaborasi!",
+      email: "arinzadhiya08@gmail.com",
+      phone: "0895-2830-7082",
+      location: "Gang Cangak Pasirkareumbi No 14",
+      footer_text: "© 2025 Arinza Dhiya Aqilah. Made with ❤️ and 🎵",
+      primary_color: "#52b788",
+      secondary_color: "#2d6a4f",
+      accent_color: "#d4f1e8",
+      text_color: "#ffffff",
+      dark_text_color: "#4a5568",
+      font_family: "Poppins",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      // Navigation
+      document.getElementById('nav-brand').textContent = config.site_name || defaultConfig.site_name;
+      document.getElementById('nav-home-text').textContent = config.nav_home || defaultConfig.nav_home;
+      document.getElementById('nav-about-text').textContent = config.nav_about || defaultConfig.nav_about;
+      document.getElementById('nav-skills-text').textContent = config.nav_skills || defaultConfig.nav_skills;
+      document.getElementById('nav-hobbies-text').textContent = config.nav_hobbies || defaultConfig.nav_hobbies;
+      document.getElementById('nav-experience-text').textContent = config.nav_experience || defaultConfig.nav_experience;
+      document.getElementById('nav-contact-text').textContent = config.nav_contact || defaultConfig.nav_contact;
+      
+      // Hero Section
+      document.getElementById('hero-name').textContent = config.full_name || defaultConfig.full_name;
+      document.getElementById('hero-role').textContent = config.role || defaultConfig.role;
+      document.getElementById('hero-tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('cta-hobbies').textContent = config.cta_hobbies || defaultConfig.cta_hobbies;
+      document.getElementById('cta-contact').textContent = config.cta_contact || defaultConfig.cta_contact;
+      
+      // About Section
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('about-description').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('education-text').textContent = config.education || defaultConfig.education;
+      
+      // Skills Section
+      document.getElementById('skills-title').textContent = config.skills_title || defaultConfig.skills_title;
+      
+      // Hobbies Section
+      document.getElementById('hobbies-title').textContent = config.hobbies_title || defaultConfig.hobbies_title;
+      
+      // Experience Section
+      document.getElementById('experience-title').textContent = config.experience_title || defaultConfig.experience_title;
+      
+      // Contact Section
+      document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+      document.getElementById('contact-subtitle').textContent = config.contact_subtitle || defaultConfig.contact_subtitle;
+      document.getElementById('contact-email').textContent = config.email || defaultConfig.email;
+      document.getElementById('contact-phone').textContent = config.phone || defaultConfig.phone;
+      document.getElementById('contact-location').textContent = config.location || defaultConfig.location;
+      
+      // Footer
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+      
+      // Update colors
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      
+      document.getElementById('about-title').style.color = primaryColor;
+      document.getElementById('skills-title').style.color = primaryColor;
+      document.getElementById('hobbies-title').style.color = primaryColor;
+      document.getElementById('experience-title').style.color = primaryColor;
+      document.getElementById('hero-role').style.color = secondaryColor;
+      
+      // Update font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = `${fontFamily}, Poppins, sans-serif`;
+      
+      const paragraphs = document.querySelectorAll('p');
+      paragraphs.forEach(p => {
+        p.style.fontSize = `${fontSize}px`;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => { 
+              config.primary_color = value; 
+              window.elementSdk.setConfig({ primary_color: value }); 
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => { 
+              config.secondary_color = value; 
+              window.elementSdk.setConfig({ secondary_color: value }); 
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => { 
+              config.accent_color = value; 
+              window.elementSdk.setConfig({ accent_color: value }); 
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { 
+              config.text_color = value; 
+              window.elementSdk.setConfig({ text_color: value }); 
+            }
+          },
+          {
+            get: () => config.dark_text_color || defaultConfig.dark_text_color,
+            set: (value) => { 
+              config.dark_text_color = value; 
+              window.elementSdk.setConfig({ dark_text_color: value }); 
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => { 
+            config.font_family = value; 
+            window.elementSdk.setConfig({ font_family: value }); 
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => { 
+            config.font_size = value; 
+            window.elementSdk.setConfig({ font_size: value }); 
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["site_name", config.site_name || defaultConfig.site_name],
+        ["nav_home", config.nav_home || defaultConfig.nav_home],
+        ["nav_about", config.nav_about || defaultConfig.nav_about],
+        ["nav_skills", config.nav_skills || defaultConfig.nav_skills],
+        ["nav_hobbies", config.nav_hobbies || defaultConfig.nav_hobbies],
+        ["nav_experience", config.nav_experience || defaultConfig.nav_experience],
+        ["nav_contact", config.nav_contact || defaultConfig.nav_contact],
+        ["full_name", config.full_name || defaultConfig.full_name],
+        ["role", config.role || defaultConfig.role],
+        ["tagline", config.tagline || defaultConfig.tagline],
+        ["cta_hobbies", config.cta_hobbies || defaultConfig.cta_hobbies],
+        ["cta_contact", config.cta_contact || defaultConfig.cta_contact],
+        ["about_title", config.about_title || defaultConfig.about_title],
+        ["about_text", config.about_text || defaultConfig.about_text],
+        ["education", config.education || defaultConfig.education],
+        ["skills_title", config.skills_title || defaultConfig.skills_title],
+        ["hobbies_title", config.hobbies_title || defaultConfig.hobbies_title],
+        ["experience_title", config.experience_title || defaultConfig.experience_title],
+        ["contact_title", config.contact_title || defaultConfig.contact_title],
+        ["contact_subtitle", config.contact_subtitle || defaultConfig.contact_subtitle],
+        ["email", config.email || defaultConfig.email],
+        ["phone", config.phone || defaultConfig.phone],
+        ["location", config.location || defaultConfig.location],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    // Active navigation highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (window.scrollY >= (sectionTop - 100)) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c866681f754ce06',t:'MTc3MDE2ODYwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
